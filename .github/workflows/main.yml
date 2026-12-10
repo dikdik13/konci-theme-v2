@@ -1,1 +1,27 @@
 
+name: Create Artifact
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test workflow
+        run: echo "GitHub Actions berhasil dijalankan"
+
+      - name: Create artifact
+        run: |
+          mkdir -p hasil
+          echo "Workflow TRIP-C berhasil" > hasil/status.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-test
+          path: hasil/
